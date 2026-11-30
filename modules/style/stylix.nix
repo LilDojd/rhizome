@@ -18,7 +18,7 @@
         enable = true;
         homeManagerIntegration.autoImport = false;
         targets.kmscon.enable = false;
-        # nixpkgs-unstable is now 27.05 while Stylix still targets 26.11
+        # TODO: Re-enable Stylix release checks once Stylix targets nixpkgs 27.05.
         enableReleaseChecks = false;
       };
     };
@@ -37,7 +37,7 @@
       stylix.enable = true;
       stylix.overlays.enable = false;
       stylix.enableReleaseChecks = false;
-      # Home Manager 26.11 is paired with nixpkgs-unstable, which is now 27.05
+      # TODO: Re-enable the Home Manager release check once it targets nixpkgs 27.05.
       home.enableNixpkgsReleaseCheck = false;
     };
 

@@ -35,6 +35,11 @@
         inputs back, or silence errors with mkForce, allowBroken or disabled checks.
         Warnings are fatal (abort-on-warn).
 
+        Skip comments that restate the code. Keep essential comments to one line.
+        For a temporary workaround due to lagging or incomplete infrastructure, leave
+        one actionable comment: `TODO: <what to change> once <specific condition>`.
+        Put the root-cause details in the commit message, not in code comments.
+
         Validate both platforms, then run `nix fmt` and `nix run .#write-files`:
           nix eval --json .#checks.x86_64-linux --apply 'builtins.mapAttrs (_: c: c.drvPath)' > /dev/null
           nix eval --json .#checks.aarch64-darwin --apply 'builtins.mapAttrs (_: c: c.drvPath)' > /dev/null
@@ -131,6 +136,7 @@
                       permissions.deny = map (p: "Edit(${p})") protectedPaths;
                     };
                     claude_args = builtins.concatStringsSep " " [
+                      "--model claude-opus-5-5"
                       "--max-turns 150"
                       "--add-dir \${{ runner.temp }} --add-dir /nix/store"
                       "--allowedTools 'Edit,MultiEdit,Write,Read,Glob,Grep,LS,Bash(nix:*),Bash(git:*),Bash(diff:*)'"
