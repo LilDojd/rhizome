@@ -85,7 +85,7 @@
             # Try setting vrr to 0
 
             #  Application not responding (ANR) settings
-            enable_anr_dialog = true;
+            enable_anr_dialog = false;
             anr_missed_pings = 20;
           };
 
