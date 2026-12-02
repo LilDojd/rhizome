@@ -28,13 +28,6 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
-    ashell = {
-      url = "github:MalpenZibo/ashell";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        rust-overlay.follows = "rust-overlay";
-      };
-    };
     cpu-microcodes = {
       url = "github:platomav/CPUMicrocodes";
       flake = false;
@@ -124,16 +117,11 @@
     };
     import-tree.url = "github:vic/import-tree";
     input-branches.url = "github:mightyiam/input-branches";
-    jj-starship = {
-      url = "github:dmmulroy/jj-starship";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs = {
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
-        treefmt-nix.follows = "treefmt-nix";
       };
     };
     nhx = {
@@ -176,10 +164,6 @@
         home-manager.follows = "home-manager";
         nixpkgs.follows = "nixpkgs";
       };
-    };
-    rust-overlay = {
-      url = "github:oxalica/rust-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     self.submodules = true;
     steam-config-nix = {
