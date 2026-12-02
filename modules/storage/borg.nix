@@ -10,7 +10,6 @@
       inherit (lib)
         mkMerge
         mapAttrs'
-        mkBefore
         nameValuePair
         flip
         mkIf
@@ -86,7 +85,8 @@
           repo = extra.repo;
           encryption = extra.encryption;
           environment = extra.environment or { };
-          extraInitArgs = extra.extraInitArgs or "";
+          # Both repositories already exist. Never initialize one after an access failure.
+          doInit = false;
           persistentTimer = true;
           user = extra.user or "root";
         };
@@ -121,6 +121,11 @@
       })
 
       {
+        # Keep stale-lock detection independent of whichever network interface is up.
+        services.borgbackup.jobs.local = {
+          environment.BORG_HOST_ID = "${nixosArgs.config.networking.hostName}@${nixosArgs.config.networking.hostId}";
+          extraArgs = [ "--lock-wait=60" ];
+        };
         systemd.services."borgbackup-job-local".after = [ "backups.mount" ];
         systemd.services."borgbackup-job-local".requires = [ "backups.mount" ];
       }
@@ -133,7 +138,7 @@
           passCommand = "cat ${nixosArgs.config.age.secrets.borgPassphrase.path}";
         };
         environment = {
-          BORG_RSH = "ssh -i ${nixosArgs.config.age.secrets.darkestForestSshKey.path}";
+          BORG_RSH = "ssh -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=20 -o ConnectionAttempts=3 -o ServerAliveInterval=10 -o ServerAliveCountMax=30 -i ${nixosArgs.config.age.secrets.darkestForestSshKey.path}";
         };
         compression = "auto,lz4";
       })
@@ -162,24 +167,11 @@
           nameValuePair "borgbackup-job-${name}" {
             unitConfig.OnFailure = "notify-problems@%i.service";
 
-            preStart = mkIf (name == "borgbase") (mkBefore ''
-              # wait until DNS/route works
-              until /run/wrappers/bin/ping -4 -c1 -q c68ll699.repo.borgbase.com >/dev/null 2>&1; do
-                sleep 2
-              done
-            '');
-
             wants = mkIf (name == "borgbase") [ "network-online.target" ];
             after = mkIf (name == "borgbase") [ "network-online.target" ];
           }
         );
 
-        systemd.timers = flip mapAttrs' nixosArgs.config.services.borgbackup.jobs (
-          name: value:
-          nameValuePair "borgbackup-job-${name}" {
-            timerConfig.Persistent = true;
-          }
-        );
       }
     ];
 }

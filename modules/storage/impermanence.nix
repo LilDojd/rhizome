@@ -73,6 +73,15 @@ in
           "/var/log"
           "/var/lib/nixos"
           "/var/lib/systemd/coredump"
+          "/var/lib/systemd/timers"
+          {
+            directory = "/root/.config/borg";
+            mode = "0700";
+          }
+          {
+            directory = "/root/.cache/borg";
+            mode = "0700";
+          }
           "/var/lib/libvirt"
           # Systemd requires /usr dir to be populated
           # See: https://github.com/nix-community/impermanence/issues/253
