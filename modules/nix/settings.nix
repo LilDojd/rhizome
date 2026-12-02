@@ -3,7 +3,6 @@
   options.nix.settings = lib.mkOption { type = lib.types.lazyAttrsOf lib.types.anything; };
   config = {
     nix.settings = {
-      keep-outputs = true;
       download-buffer-size = 524288000;
       experimental-features = [
         "nix-command"
@@ -39,7 +38,10 @@
           ".cache/nix"
         ];
       nixos.foundation.nix = {
-        inherit (config.nix) settings;
+        settings = config.nix.settings // {
+          min-free = 32 * 1024 * 1024 * 1024;
+          max-free = 64 * 1024 * 1024 * 1024;
+        };
         gc = {
           automatic = true;
           dates = "weekly";
