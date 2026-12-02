@@ -5,6 +5,7 @@
       ...
     }:
     {
+      nixpkgs.hostPlatform = "aarch64-darwin";
       imports = with darwinModules; [
         foundation
         yawner

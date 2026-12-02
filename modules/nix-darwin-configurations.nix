@@ -25,12 +25,10 @@ in
         {
           name = hostName;
           value = inputs.nix-darwin.lib.darwinSystem {
-            system = "aarch64-darwin";
             modules = [
               module
               {
                 networking.hostName = lib.mkDefault hostName;
-                nixpkgs.hostPlatform = lib.mkDefault "aarch64-darwin";
                 system.stateVersion = 6;
               }
             ];
