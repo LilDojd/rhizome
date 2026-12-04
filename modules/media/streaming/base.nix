@@ -23,6 +23,14 @@
 
   flake.modules.homeManager.linux = {
     imports = [ inputs.streaming-flake.homeManagerModules.default ];
+
+    # OBS rewrites these files; discard session-only changes on activation.
+    xdg.configFile = {
+      "obs-studio/basic/profiles/Programming/basic.ini".force = true;
+      "obs-studio/basic/profiles/Programming/streamEncoder.json".force = true;
+      "obs-studio/basic/profiles/Programming/recordEncoder.json".force = true;
+    };
+
     programs.streaming-obs = {
       enable = true;
       profileName = "Programming";
