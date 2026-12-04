@@ -72,7 +72,7 @@
           suspend_cmd = "systemctl suspend";
           hibernate_cmd = "systemctl hibernate";
           reboot_cmd = "systemctl reboot";
-          logout_cmd = "hyprctl dispatch exit";
+          logout_cmd = "hyprctl dispatch 'hl.dsp.exit()'";
           indicators = [
             "IdleInhibitor"
             "Audio"

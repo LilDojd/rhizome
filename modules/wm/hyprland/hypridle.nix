@@ -18,7 +18,7 @@
           {
             general = {
               before_sleep_cmd = "${loginctl} lock-session";
-              after_sleep_cmd = "${hyprctl} dispatch dpms on";
+              after_sleep_cmd = "${hyprctl} dispatch 'hl.dsp.dpms({ action = \"on\" })'";
               ignore_dbus_inhibit = false;
             };
 
@@ -30,8 +30,8 @@
 
               {
                 inherit timeout;
-                on-timeout = "${hyprctl} dispatch dpms off";
-                on-resume = "${hyprctl} dispatch dpms on";
+                on-timeout = "${hyprctl} dispatch 'hl.dsp.dpms({ action = \"off\" })'";
+                on-resume = "${hyprctl} dispatch 'hl.dsp.dpms({ action = \"on\" })'";
               }
 
               {
