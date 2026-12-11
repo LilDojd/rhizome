@@ -1559,6 +1559,31 @@
         "type": "github"
       }
     },
+    "keynix": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "qmk-zsa": "qmk-zsa",
+        "zapp": "zapp"
+      },
+      "locked": {
+        "lastModified": 1796993201,
+        "narHash": "sha256-ICBST+HskVIGFWuZ1WflXLwPE0K/1ilTRbphi7ApFRI=",
+        "owner": "LilDojd",
+        "repo": "keynix",
+        "rev": "1b44d958d7b3602ab15cb9c6a152e5a872fc796c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "LilDojd",
+        "repo": "keynix",
+        "type": "github"
+      }
+    },
     "leonardomso-rust-skills": {
       "flake": false,
       "locked": {
@@ -2214,6 +2239,26 @@
         "type": "github"
       }
     },
+    "qmk-zsa": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796046047,
+        "narHash": "sha256-0H1ySYCUh1VBAlzEtkWVLenhHg/SzjtLcHzvS0a+/4E=",
+        "ref": "firmware25",
+        "rev": "8ba779f0b1e80795363d3be2d1ada32d73802165",
+        "shallow": true,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/zsa/qmk_firmware"
+      },
+      "original": {
+        "ref": "firmware25",
+        "shallow": true,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/zsa/qmk_firmware"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
@@ -2240,6 +2285,7 @@
         "impermanence": "impermanence",
         "import-tree": "import-tree",
         "input-branches": "input-branches",
+        "keynix": "keynix",
         "llm-agents": "llm-agents",
         "nhx": "nhx",
         "nix-alien": "nix-alien",
@@ -2647,6 +2693,22 @@
       "original": {
         "owner": "hyprwm",
         "repo": "xdg-desktop-portal-hyprland",
+        "type": "github"
+      }
+    },
+    "zapp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796378016,
+        "narHash": "sha256-S2kDRBZKqHMxnyAVeXyKMszrgYcEUWtsjCPSXstzQgU=",
+        "owner": "zsa",
+        "repo": "zapp",
+        "rev": "e0fbf2e1ed3952090c4d71c815708b420583a205",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zsa",
+        "repo": "zapp",
         "type": "github"
       }
     }
