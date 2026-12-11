@@ -117,6 +117,13 @@
     };
     import-tree.url = "github:vic/import-tree";
     input-branches.url = "github:mightyiam/input-branches";
+    keynix = {
+      url = "github:LilDojd/keynix";
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs = {
