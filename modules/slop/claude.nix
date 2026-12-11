@@ -27,6 +27,7 @@
 
       programs.claude-code = {
         enable = true;
+        plugins.egm = inputs.dendritic-slop.claudePlugins.egm;
         settings = {
           skipDangerousModePermissionPrompt = true;
           attribution = {
