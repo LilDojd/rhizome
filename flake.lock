@@ -397,6 +397,7 @@
         "actionbook-rust-skills": "actionbook-rust-skills",
         "astral-agent-skills": "astral-agent-skills",
         "claude-plugins-official": "claude-plugins-official",
+        "egm": "egm",
         "flake-parts": [
           "flake-parts"
         ],
@@ -430,11 +431,11 @@
         "tsk": "tsk"
       },
       "locked": {
-        "lastModified": 1796728580,
-        "narHash": "sha256-6fzuYfVuoeTic+0AE5fEPBKQGTnj+qS4tA7OOqSun/Y=",
+        "lastModified": 1796990877,
+        "narHash": "sha256-BIFfkTefXBa0nKL27XFT5jaiyJNC+xobfc6yJncfOho=",
         "owner": "LilDojd",
         "repo": "dendritic-slop",
-        "rev": "94969b58c84ab3c0f9fb157414fb0ae0af265222",
+        "rev": "12703ddcf38bb0d6cc2aa1d073bc7716a2e06500",
         "type": "github"
       },
       "original": {
@@ -559,6 +560,23 @@
       "original": {
         "owner": "nix-community",
         "repo": "disko",
+        "type": "github"
+      }
+    },
+    "egm": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796345861,
+        "narHash": "sha256-1aKNiGSUN7Wy3kS+dielXvc8RBr+jOMD320lHbF6PXk=",
+        "owner": "google",
+        "repo": "elephant-goldfish-model",
+        "rev": "95a088f4348798a1e0053d026d27d9b4b81ec613",
+        "type": "github"
+      },
+      "original": {
+        "owner": "google",
+        "ref": "v0.2.0",
+        "repo": "elephant-goldfish-model",
         "type": "github"
       }
     },
