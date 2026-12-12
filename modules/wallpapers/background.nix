@@ -9,10 +9,8 @@
 
     let
       submap = "background";
-      awwwExe = lib.getExe pkgs.awww;
-      awwwDaemon = lib.getExe' pkgs.awww "awww-daemon";
-      killall = lib.getExe' pkgs.psmisc "killall";
-      sleep = lib.getExe' pkgs.coreutils "sleep";
+      backgrounds = "${hmArgs.config.home.homeDirectory}/backgrounds";
+      setDefault = "${lib.getExe pkgs.awww} img ${backgrounds}/spacegoose.png";
 
       wallsetter = pkgs.writeShellApplication {
         name = "wallsetter";
@@ -32,7 +30,7 @@
             done
 
             if ! [ -d "$HOME"/backgrounds ]; then notify-send -t 5000 "$HOME/backgrounds does not exist" && exit 1; fi
-            mapfile -d "" WALLPAPERS < <(find "$HOME"/backgrounds -maxdepth 1 -type f -print0)
+            mapfile -d "" WALLPAPERS < <(find -L "$HOME"/backgrounds -maxdepth 1 -type f -print0)
             if [ "''${#WALLPAPERS[@]}" -eq 0 ]; then notify-send -t 9000 "The wallpaper folder is empty. Exiting Wallsetter." && exit 1; fi
 
             PREVIOUS=
@@ -55,12 +53,14 @@
       };
     in
     {
-      xdg.userDirs.extraConfig.SS_DIR = "${hmArgs.config.home.homeDirectory}/backgrounds";
+      xdg.userDirs.extraConfig.SS_DIR = backgrounds;
+      home.packages = [ wallsetter ];
 
-      home.packages = [
-        pkgs.awww
-        wallsetter
-      ];
+      services.awww = {
+        enable = true;
+        extraArgs = [ "--no-cache" ];
+      };
+      systemd.user.services.awww.Service.ExecStartPost = setDefault;
 
       wayland.windowManager.hyprland =
         let
@@ -69,21 +69,6 @@
         {
           settings = {
             config.misc.disable_hyprland_logo = true;
-
-            on = [
-              {
-                _args = [
-                  "hyprland.start"
-                  (inline "function() hl.exec_cmd(${builtins.toJSON "${killall} -q awww-daemon;${sleep} .5 && ${awwwDaemon}"}) end")
-                ];
-              }
-              {
-                _args = [
-                  "hyprland.start"
-                  (inline "function() hl.exec_cmd(${builtins.toJSON "${sleep} 1.5 && ${awwwExe} img ~/backgrounds/spacegoose.png"}) end")
-                ];
-              }
-            ];
 
             bind = [
               {
@@ -106,7 +91,7 @@
             {
               _args = [
                 "p"
-                (inline "hl.dsp.exec_cmd(${builtins.toJSON "${awwwExe} img ~/backgrounds/spacegoose.png"})")
+                (inline "hl.dsp.exec_cmd(${builtins.toJSON setDefault})")
                 { repeating = true; }
               ];
             }
