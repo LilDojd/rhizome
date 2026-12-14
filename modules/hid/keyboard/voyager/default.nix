@@ -44,16 +44,19 @@
         LAYER_STATE_8BIT = true;
         RGB_MATRIX_STARTUP_SPD = 60;
 
-        TAPPING_TERM = 150;
+        TAPPING_TERM = 200;
         PERMISSIVE_HOLD = true;
         CHORDAL_HOLD = true;
         FLOW_TAP_TERM = 180;
 
         AUTOMOUSE_LAYER = config.layerIndex.mouse;
-        AUTOMOUSE_TIMEOUT = 450;
+        AUTOMOUSE_DELAY = 60;
+        AUTOMOUSE_TIMEOUT_TRACKPAD = 450;
+        AUTOMOUSE_TIMEOUT_TRACKBALL = 150;
+        AUTOMOUSE_ONESHOT_TIMEOUT_TRACKBALL = 800;
         AUTOMOUSE_THRESHOLD = 10;
         AUTOMOUSE_SCROLL_THRESHOLD = "AUTOMOUSE_THRESHOLD / NAVIGATOR_SCROLL_DIVIDER";
-        AUTOMOUSE_ONESHOT_TRACKBALL = "false";
+        AUTOMOUSE_ONESHOT_TRACKBALL = "true";
         AUTOMOUSE_ONESHOT_TRACKPAD = "false";
         NAVIGATOR_SCROLL_DIVIDER = 50;
         NAVIGATOR_DRAG_SCROLL_LAYERS = "{${toString config.layerIndex.low}}";
@@ -77,6 +80,11 @@
         CPI_UP = "NAVIGATOR_INC_CPI";
         AIM = "NAVIGATOR_AIM";
         SCR_DRG = "DRAG_SCROLL";
+        LMB = "KC_MS_BTN1";
+        RMB = "KC_MS_BTN2";
+        MMB = "KC_MS_BTN3";
+        BACK = "LGUI(KC_LBRC)";
+        FWD = "LGUI(KC_RBRC)";
         RGB_NXT = "RGB_MODE_FORWARD";
       };
 
@@ -107,7 +115,7 @@
             ___  ___     ___     ___     ___     ___          ___     ___     ___     ___     ___     ___
             ___  KC_EXLM KC_AT   KC_HASH KC_DLR  KC_PERC      KC_CIRC KC_BSLS KC_PIPE KC_AMPR KC_PLUS ___
             ___  KC_GRV  KC_LALT KC_LSFT KC_LCTL KC_QUOT      KC_LEFT KC_DOWN KC_UP   KC_RGHT KC_UNDS ___
-            ___  KC_TILD xxx     xxx     xxx     KC_SCLN      KC_LT   KC_GT   xxx     xxx     xxx     KC_RBRC
+            ___  KC_TILD xxx     xxx     xxx     KC_SCLN      KC_LT   KC_GT   xxx     TO(READING) xxx KC_RBRC
                                           MO(ADJ)  ___        ___  ___
           '';
         }
@@ -124,11 +132,21 @@
         {
           name = "mouse";
           keys = ''
-            CPI_DN CPI_UP  ___        ___        ___        ___          ___ ___ ___ ___ ___ ___
-            ___    ___     ___        KC_MS_BTN3 ___        AIM          ___ ___ ___ ___ ___ ___
-            ___    ___     ___        KC_MS_BTN2 KC_MS_BTN1 SCR_DRG      ___ ___ ___ ___ ___ ___
-            ___    ___     ___        LGUI(KC_C) LGUI(KC_V) ___          ___ ___ ___ ___ ___ ___
-                                                       ___  ___          ___ ___
+            CPI_DN CPI_UP  ___  ___        ___        ___          ___ ___ ___ ___ ___     ___
+            ___    ___     ___  MMB        ___        AIM          ___ ___ MMB ___ ___     ___
+            ___    ___     ___  RMB        LMB        SCR_DRG      ___ ___ LMB RMB SCR_DRG ___
+            ___    ___     ___  LGUI(KC_C) LGUI(KC_V) ___          ___ ___ ___ ___ ___     ___
+                                                 ___  ___          ___ ___
+          '';
+        }
+        {
+          name = "reading";
+          keys = ''
+            xxx      xxx xxx xxx xxx xxx      xxx  xxx     xxx xxx      xxx     xxx
+            TO(BASE) xxx xxx xxx xxx xxx      BACK KC_PGUP MMB KC_PGDN  FWD     xxx
+            xxx      xxx xxx xxx xxx xxx      AIM  xxx     LMB RMB      SCR_DRG xxx
+            xxx      xxx xxx xxx xxx xxx      xxx  xxx     xxx TO(BASE) xxx     xxx
+                                 xxx xxx      AIM  xxx
           '';
         }
       ];
