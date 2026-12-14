@@ -37,6 +37,8 @@
       stylix.enable = true;
       stylix.overlays.enable = false;
       stylix.enableReleaseChecks = false;
+      # TODO: Drop this once Stylix's river target sets wayland.windowManager.river-classic.
+      stylix.targets.river.enable = false;
       # TODO: Re-enable the Home Manager release check once it targets nixpkgs 27.05.
       home.enableNixpkgsReleaseCheck = false;
     };
