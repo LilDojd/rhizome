@@ -44,8 +44,8 @@
         LAYER_STATE_8BIT = true;
         RGB_MATRIX_STARTUP_SPD = 60;
 
-        TAPPING_TERM = 200;
-        PERMISSIVE_HOLD = true;
+        TAPPING_TERM = 150;
+        HOLD_ON_OTHER_KEY_PRESS = true;
         CHORDAL_HOLD = true;
         FLOW_TAP_TERM = 180;
 
