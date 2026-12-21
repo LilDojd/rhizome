@@ -136,7 +136,7 @@
                       permissions.deny = map (p: "Edit(${p})") protectedPaths;
                     };
                     claude_args = builtins.concatStringsSep " " [
-                      "--model claude-opus-5-5"
+                      "--model claude-sonnet-5-6"
                       "--max-turns 150"
                       "--add-dir \${{ runner.temp }} --add-dir /nix/store"
                       "--allowedTools 'Edit,MultiEdit,Write,Read,Glob,Grep,LS,Bash(nix:*),Bash(git:*),Bash(diff:*)'"
