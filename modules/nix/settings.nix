@@ -4,6 +4,7 @@
   config = {
     nix.settings = {
       download-buffer-size = 524288000;
+      stalled-download-timeout = 30;
       experimental-features = [
         "nix-command"
         "flakes"
