@@ -60,7 +60,6 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    fh.url = "github:DeterminateSystems/fh";
     files = {
       url = "github:mightyiam/files";
       flake = false;
