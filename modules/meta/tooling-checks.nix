@@ -23,7 +23,6 @@
       developmentOptions = [
         "devshells"
         "files"
-        "input-branches"
         "pre-commit"
         "treefmt"
       ];

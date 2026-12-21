@@ -115,7 +115,6 @@
       };
     };
     import-tree.url = "github:vic/import-tree";
-    input-branches.url = "github:mightyiam/input-branches";
     keynix = {
       url = "github:LilDojd/keynix";
       inputs = {
@@ -170,7 +169,6 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
-    self.submodules = true;
     steam-config-nix = {
       url = "github:different-name/steam-config-nix";
       inputs = {

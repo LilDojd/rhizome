@@ -18,7 +18,6 @@
       ];
     };
     inputs = {
-      self.submodules = true;
       flake-file.url = "github:denful/flake-file";
       import-tree.url = "github:vic/import-tree";
 
