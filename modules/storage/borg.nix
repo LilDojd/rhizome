@@ -87,6 +87,7 @@
           environment = extra.environment or { };
           # Both repositories already exist. Never initialize one after an access failure.
           doInit = false;
+          failOnWarnings = false;
           persistentTimer = true;
           user = extra.user or "root";
         };
