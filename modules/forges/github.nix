@@ -6,6 +6,10 @@
     modules.nixos.foundation.environment.persistence."/persistent".users.${config.flake.meta.owner.username}.directories =
       [
         ".config/github-copilot"
+        {
+          directory = ".config/gh";
+          mode = "0700";
+        }
       ];
     modules.nixos.agenix =
       { config, ... }:
