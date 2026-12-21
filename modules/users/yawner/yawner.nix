@@ -22,10 +22,7 @@ in
         users.users.${username} = {
           isNormalUser = true;
           extraGroups = [
-            "adbusers"
-            "libvirtd"
             "lp"
-            "scanner"
             "wheel"
             "dialout"
           ];
