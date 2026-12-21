@@ -32,11 +32,9 @@ in
 
           settings = {
             PasswordAuthentication = false;
+            KbdInteractiveAuthentication = false;
+            PermitRootLogin = "no";
           };
-
-          extraConfig = ''
-            Include /etc/ssh/sshd_config.d/*
-          '';
         };
 
         programs.ssh.knownHosts =
