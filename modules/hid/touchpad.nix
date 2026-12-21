@@ -5,6 +5,5 @@
       disable_while_typing = true;
       scroll_factor = 0.8;
     };
-    wayland.windowManager.sway.config.input."type:touchpad".tap = "enabled";
   };
 }
