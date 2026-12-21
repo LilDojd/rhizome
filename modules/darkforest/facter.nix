@@ -1,3 +1,3 @@
 {
-  flake.modules.nixos."nixosConfigurations/darkforest".facter.reportPath = ./facter.json;
+  flake.modules.nixos."nixosConfigurations/darkforest".hardware.facter.reportPath = ./facter.json;
 }

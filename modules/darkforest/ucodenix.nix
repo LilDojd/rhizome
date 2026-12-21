@@ -4,7 +4,7 @@
     {
       services.ucodenix = {
         enable = true;
-        cpuModelId = config.facter.reportPath;
+        cpuModelId = config.hardware.facter.reportPath;
       };
     };
 }
