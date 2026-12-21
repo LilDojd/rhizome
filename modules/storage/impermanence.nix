@@ -82,34 +82,19 @@ in
             directory = "/root/.cache/borg";
             mode = "0700";
           }
-          "/var/lib/libvirt"
           # Systemd requires /usr dir to be populated
           # See: https://github.com/nix-community/impermanence/issues/253
           "/usr/systemd-placeholder"
         ];
         users.${config.flake.meta.owner.username} = {
           directories = [
-            ".config/kdeconnect"
-            ".config/kde.org"
-
-            ".local/share/task"
-            ".config/syncall"
-
-            ".config/heroic"
-
             ".local/share/applications"
 
             ".config/google-chrome"
-            ".zen"
             ".librewolf"
 
-            ".cache/nsearch"
             ".cache/radv_builtin_shaders"
 
-            ".android"
-
-            ".config/Proton Pass"
-            ".config/Mailspring"
             ".codex"
             ".orchestra"
             ".config/opencode"
@@ -127,17 +112,10 @@ in
             "share"
             "temp"
             "rhizome"
-
-            {
-              directory = ".nixops";
-              mode = "0700";
-            }
           ];
 
           files = [
-            ".gtasks_credentials.pickle"
             ".claude.json"
-            "screen/.screenrc"
           ];
         };
       };

@@ -143,7 +143,6 @@
         environment.persistence."/persistent".users.${config.flake.meta.owner.username}.directories = [
           ".mozilla"
           ".config/1Password"
-          "1Password"
         ];
       };
 

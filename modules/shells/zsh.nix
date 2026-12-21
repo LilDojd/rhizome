@@ -9,9 +9,6 @@
         directories = [
           ".cache/zsh"
         ];
-        files = [
-          ".temp.zsh"
-        ];
       };
     };
 

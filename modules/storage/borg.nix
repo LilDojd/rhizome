@@ -48,7 +48,6 @@
         "/nix"
         "/var/lib/docker"
         "/var/lib/systemd"
-        "/var/lib/libvirt"
         "**/target"
         "/home/*/go/bin"
         "/home/*/go/pkg"
