@@ -4,8 +4,10 @@
       timeZone = "Asia/Dubai";
     in
     {
-      nixos.foundation.services.ntpd-rs.enable = true;
-      homeManager.base.home.sessionVariables.TZ = timeZone;
+      nixos.foundation = {
+        services.ntpd-rs.enable = true;
+        time = { inherit timeZone; };
+      };
       darwin.foundation.time = { inherit timeZone; };
     };
 }
