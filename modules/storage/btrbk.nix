@@ -7,14 +7,14 @@
         snapshot_preserve_min = "1w";
         snapshot_preserve = "2w";
         volume."/persistent" = {
-          snapshot_dir = "/snapshots";
+          snapshot_dir = ".btrbk";
           subvolume."." = { };
         };
       };
     };
 
     systemd.tmpfiles.rules = [
-      "d /snapshots 0755 root root"
+      "d /persistent/.btrbk 0700 root root"
     ];
   };
 }
