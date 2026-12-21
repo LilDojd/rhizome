@@ -12,7 +12,7 @@
         "pipe-operators"
       ];
       allow-import-from-derivation = false;
-      extra-substituters = [ "https://cache.numtide.com" ];
+      extra-substituters = [ "https://cache.numtide.com?priority=50" ];
       extra-trusted-public-keys = [
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
       ];

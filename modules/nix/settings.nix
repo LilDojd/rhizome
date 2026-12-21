@@ -18,7 +18,7 @@
         "https://helix.cachix.org"
         "https://nix-community.cachix.org"
         "https://install.determinate.systems"
-        "https://cache.numtide.com"
+        "https://cache.numtide.com?priority=50"
       ];
       extra-trusted-public-keys = [
         "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
