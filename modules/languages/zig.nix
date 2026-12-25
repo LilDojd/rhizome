@@ -1,4 +1,15 @@
 {
+  nixpkgs.overlays = [
+    (final: prev: {
+      # TODO: drop once nixpkgs zig_0_16 builds with the default Darwin LLVM
+      zig_0_16 =
+        if prev.stdenv.hostPlatform.isDarwin then
+          prev.zig_0_16.override { inherit (final.llvmPackages_21) stdenv; }
+        else
+          prev.zig_0_16;
+    })
+  ];
+
   flake.modules = {
     homeManager.base =
       { ... }:
