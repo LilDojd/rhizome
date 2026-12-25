@@ -17,13 +17,10 @@
     { pkgs, ... }:
     let
       python3 = pkgs.python3.override {
-        packageOverrides = _: previous: {
-          deal = previous.deal.overridePythonAttrs (old: {
-            # shortcut: docstring-parser omits test fixtures; remove when deal no longer collects them.
-            disabledTestPaths = old.disabledTestPaths ++ [
-              "tests/test_linter/test_extractors/test_exceptions.py"
-            ];
-          });
+        packageOverrides = final: previous: {
+          # TODO: drop when vaa and deal build with flit-core 4
+          vaa = previous.vaa.override { flit-core = final.flit-core_3; };
+          deal = previous.deal.override { flit-core = final.flit-core_3; };
         };
       };
     in

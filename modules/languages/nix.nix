@@ -1,4 +1,11 @@
 {
+  nixpkgs.overlays = [
+    (final: prev: {
+      # TODO: drop when nixpkgs pins LLVM 21
+      nixd = prev.nixd.override { llvmPackages = final.llvmPackages_21; };
+    })
+  ];
+
   flake.modules.homeManager.base =
     {
       config,

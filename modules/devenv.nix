@@ -1,5 +1,18 @@
 { withSystem, ... }:
 {
+  nixpkgs.overlays = [
+    (final: prev: {
+      # TODO: drop when devenv supports libgit2 2.0
+      devenv = prev.devenv.override {
+        nixVersions = final.nixVersions // {
+          nixComponents_git = final.nixVersions.nixComponents_git.overrideScope (
+            _: _: { inherit (final) libgit2; }
+          );
+        };
+      };
+    })
+  ];
+
   perSystem =
     { pkgs, ... }:
     {
