@@ -12,6 +12,16 @@
 
   flake.modules.nixos.foundation.imports = [ inputs.keynix.nixosModules.default ];
 
+  nixpkgs.overlays = [
+    (_: prev: {
+      # TODO: drop once nixpkgs libftdi1 builds its Python bindings on Darwin
+      libftdi1 = prev.libftdi1.overrideAttrs (old: {
+        cmakeFlags =
+          old.cmakeFlags ++ prev.lib.optional prev.stdenv.hostPlatform.isDarwin "-DLINK_PYTHON_LIBRARY=OFF";
+      });
+    })
+  ];
+
   perSystem.keynix.qmk.keyboards.voyager =
     { config, ... }:
     {
