@@ -31,6 +31,7 @@
         };
         darwin = {
           name = "macos-latest";
+          strategy.max-parallel = 3;
           system = "aarch64-darwin";
         };
       };
@@ -123,7 +124,7 @@
                   in
                   {
                     ${ids.jobs.getCheckNames} = {
-                      runs-on = runner.name;
+                      runs-on = runners.linux.name;
                       outputs.${ids.outputs.jobs.getCheckNames} =
                         "\${{ steps.${ids.steps.getCheckNames}.outputs.${ids.outputs.steps.getCheckNames} }}";
                       steps = [
@@ -147,7 +148,8 @@
                         fail-fast = false;
                         matrix.${matrixParam} =
                           "\${{ fromJson(needs.${ids.jobs.getCheckNames}.outputs.${ids.outputs.jobs.getCheckNames}) }}";
-                      };
+                      }
+                      // runner.strategy or { };
                       steps = [
                         steps.checkout
                       ]
