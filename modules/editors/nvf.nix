@@ -18,13 +18,24 @@
     {
       imports = [ inputs.nvf.homeModules.default ];
 
-      # Avoid Stylix's deprecated lualine option until its nvf target is updated.
-      stylix.targets.nvf.plugin = "mini-base16";
+      # TODO: re-enable when Stylix uses vim.theme.themes.
+      stylix.targets.nvf.enable = false;
 
       programs.nvf = {
         enable = true;
 
         settings.vim = {
+          theme = {
+            enable = true;
+            default = "mini-base16";
+            themes.mini-base16 = {
+              enable = true;
+              setupOpts = pkgs.lib.filterAttrs (
+                name: _: builtins.match "base0[0-9A-F]" name != null
+              ) hmArgs.config.lib.stylix.colors.withHashtag;
+            };
+          };
+
           lsp.enable = true;
           vimAlias = true;
           viAlias = true;

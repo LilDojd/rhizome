@@ -28,7 +28,8 @@
         "fail-fast": false,
         "matrix": {
           "checks": "${{ fromJson(needs.get-check-names-darwin.outputs.checks) }}"
-        }
+        },
+        "max-parallel": 3
       }
     },
     "check-linux": {
@@ -68,7 +69,7 @@
       "outputs": {
         "checks": "${{ steps.get-check-names.outputs.checks }}"
       },
-      "runs-on": "macos-latest",
+      "runs-on": "ubuntu-latest",
       "steps": [
         {
           "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
