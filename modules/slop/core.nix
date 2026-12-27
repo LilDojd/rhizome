@@ -12,7 +12,7 @@
         enable = true;
         settings = {
           defaultProvider = "openai-codex";
-          defaultModel = "gpt-6.1-sol";
+          defaultModel = "gpt-6.3-astra";
         };
         environment.PI_ASK_USER_DISPLAY_MODE.value = "inline";
       };
