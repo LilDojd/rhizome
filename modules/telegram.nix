@@ -4,6 +4,24 @@
     [
       ".local/share/TelegramDesktop"
     ];
+
+  nixpkgs.overlays = [
+    (_: prev: {
+      # GSL's tests use -Weverything -Werror, including Clang 23's lifetime suggestions.
+      microsoft-gsl = prev.microsoft-gsl.overrideAttrs (
+        old:
+        lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
+          env = old.env // {
+            NIX_CFLAGS_COMPILE =
+              old.env.NIX_CFLAGS_COMPILE
+              + " -Wno-error=lifetime-safety-intra-tu-suggestions"
+              + " -Wno-error=lifetime-safety-intra-tu-constructor-suggestions";
+          };
+        }
+      );
+    })
+  ];
+
   flake.modules.homeManager.gui =
     { pkgs, ... }:
     {
