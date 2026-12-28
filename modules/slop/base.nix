@@ -8,7 +8,6 @@ let
   persistentDirectories = [
     ".claude"
     ".pi/agent"
-    ".tsk"
   ];
 in
 {
