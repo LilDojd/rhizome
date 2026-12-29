@@ -30,6 +30,7 @@
         mutableSettings = true;
         settings = {
           skipDangerousModePermissionPrompt = true;
+          syncClaudeAiSkills = false;
           attribution = {
             commit = "";
             pr = "";

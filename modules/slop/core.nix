@@ -4,7 +4,12 @@
     { pkgs, ... }:
     {
       dendriticSlop = {
-        skills = inputs.dendritic-slop.skillSets.core;
+        skills = removeAttrs inputs.dendritic-slop.skillSets.core [
+          "ponytail-audit"
+          "ponytail-debt"
+          "ponytail-gain"
+          "ponytail-help"
+        ];
         piPackages = [ inputs.dendritic-slop.packages.${pkgs.stdenv.hostPlatform.system}.pi-ask-user ];
       };
 
