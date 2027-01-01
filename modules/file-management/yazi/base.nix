@@ -1,4 +1,16 @@
 {
+  nixpkgs.overlays = [
+    (_: prev: {
+      # TODO: drop once nixpkgs libmediainfo builds against libzen 0.4.42
+      libmediainfo = prev.libmediainfo.overrideAttrs (old: {
+        postPatch = old.postPatch + ''
+          substituteInPlace ../../../Source/MediaInfo/{File__Analyze,Video/File_Ffv1}.cpp \
+            --replace-fail "BS->BufferUnderRun" "BS->BufferUnderRun()"
+        '';
+      });
+    })
+  ];
+
   flake.modules.homeManager.base =
     { pkgs, ... }:
     {
